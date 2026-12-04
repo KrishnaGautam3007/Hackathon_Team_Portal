@@ -73,6 +73,7 @@ export default function App() {
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
+      <footer className="footer">Hackathon Team-Finder Portal | B.E. CSE Project 2026</footer>
     </>
   );
 }

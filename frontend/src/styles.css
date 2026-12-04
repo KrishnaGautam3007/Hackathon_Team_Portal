@@ -1,16 +1,19 @@
-/* All styles for the app. Plain class names, one accent colour, white cards. */
+/* All styles for the app. Simple look: navy top bar, white boxes with a thin border,
+   plain buttons and tables with borders. Colours are kept as variables at the top. */
 
 :root {
-  --accent: #3b5bdb;
-  --accent-dark: #2f4ac0;
-  --text: #1f2933;
-  --muted: #616e7c;
-  --border: #dde2e8;
-  --page-bg: #f4f6f9;
-  --success-bg: #e6f6ec;
-  --success-text: #1e6b3a;
-  --error-bg: #fdecec;
-  --error-text: #a12222;
+  --navy: #1f3b57;
+  --primary: #1e73be;
+  --primary-dark: #175d9b;
+  --green: #2e8b57;
+  --red: #c9302c;
+  --orange: #e08e0b;
+  --grey: #6c757d;
+  --text: #222222;
+  --muted: #666666;
+  --border: #c8ced4;
+  --page-bg: #eef0f3;
+  --light: #f5f6f8;
 }
 
 * {
@@ -19,18 +22,27 @@
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 15px;
   color: var(--text);
   background: var(--page-bg);
 }
 
 a {
-  color: var(--accent);
+  color: var(--primary);
 }
 
 h1, h2, h3 {
   margin-top: 0;
+  color: var(--navy);
+}
+
+h2 {
+  font-size: 22px;
+}
+
+h3 {
+  font-size: 17px;
 }
 
 /* ---------- Top nav bar ---------- */
@@ -40,14 +52,15 @@ h1, h2, h3 {
   flex-wrap: wrap;
   align-items: center;
   gap: 16px;
-  padding: 12px 16px;
-  background: #ffffff;
-  border-bottom: 1px solid var(--border);
+  padding: 12px 20px;
+  background: var(--navy);
+  color: #ffffff;
 }
 
 .navbar .brand {
-  font-weight: 700;
-  color: var(--accent);
+  font-size: 19px;
+  font-weight: bold;
+  color: #ffffff;
   text-decoration: none;
   margin-right: auto;
 }
@@ -60,38 +73,55 @@ h1, h2, h3 {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
+  gap: 6px;
 }
 
 .nav-links a {
-  color: var(--text);
-  padding: 4px 0;
-  border-bottom: 2px solid transparent;
+  color: #dbe4ee;
+  padding: 6px 10px;
+  border-radius: 4px;
+}
+
+.nav-links a:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
 }
 
 /* NavLink adds class "active" to the link of the page you are on. */
 .nav-links a.active {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.2);
+  font-weight: bold;
 }
 
 .nav-user {
-  color: var(--muted);
+  color: #dbe4ee;
   font-size: 14px;
+  margin: 0 6px;
 }
 
-/* ---------- Page container and cards ---------- */
+.navbar .btn-secondary {
+  background: transparent;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.navbar .btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ---------- Page container and boxes ---------- */
 
 .container {
   max-width: 1000px;
   margin: 0 auto;
-  padding: 16px;
+  padding: 20px 16px;
 }
 
 .card {
   background: #ffffff;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 4px;
   padding: 20px;
   margin-bottom: 16px;
 }
@@ -105,14 +135,15 @@ h1, h2, h3 {
 }
 
 code {
-  background: #f0f2f5;
+  background: var(--light);
+  border: 1px solid #e0e3e7;
   padding: 1px 4px;
-  border-radius: 4px;
+  border-radius: 3px;
   font-size: 13px;
   word-break: break-all;
 }
 
-/* ---------- Card lists (hackathons, teams) ---------- */
+/* ---------- Box lists (hackathons, teams) ---------- */
 
 .card-grid {
   display: grid;
@@ -120,7 +151,7 @@ code {
   gap: 16px;
 }
 
-/* A whole card that is a link: no underline, lifts slightly on hover. */
+/* A whole box that is a link. */
 .card-link {
   display: block;
   color: inherit;
@@ -129,7 +160,8 @@ code {
 }
 
 .card-link:hover {
-  border-color: var(--accent);
+  border-color: var(--primary);
+  background: #fafcff;
 }
 
 .card-link p {
@@ -158,25 +190,24 @@ code {
 }
 
 .deadline.open {
-  color: var(--success-text);
-  font-weight: 600;
+  color: var(--green);
+  font-weight: bold;
 }
 
 .facts th {
   width: 180px;
 }
 
-/* ---------- Status badges ---------- */
+/* ---------- Status labels ---------- */
 
 .badge {
   display: inline-block;
-  padding: 2px 8px;
-  border-radius: 10px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  background: #eceff3;
-  color: var(--muted);
+  padding: 3px 7px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: bold;
+  background: var(--grey);
+  color: #ffffff;
   white-space: nowrap;
 }
 
@@ -184,25 +215,21 @@ code {
 .badge.REGISTERED,
 .badge.APPROVED,
 .badge.ACCEPTED {
-  background: var(--success-bg);
-  color: var(--success-text);
+  background: var(--green);
 }
 
 .badge.ONGOING,
 .badge.SUBMITTED,
 .badge.PENDING {
-  background: #eef1fb;
-  color: var(--accent-dark);
+  background: var(--primary);
 }
 
 .badge.FULL {
-  background: #fff4e0;
-  color: #8a5a00;
+  background: var(--orange);
 }
 
 .badge.REJECTED {
-  background: var(--error-bg);
-  color: var(--error-text);
+  background: var(--red);
 }
 
 /* ---------- Admin tables and lists ---------- */
@@ -218,9 +245,10 @@ code {
 .error-list {
   margin-top: 12px;
   padding: 10px 14px;
-  background: var(--error-bg);
-  color: var(--error-text);
-  border-radius: 6px;
+  background: #fbeaea;
+  border: 1px solid #e3b5b4;
+  color: var(--red);
+  border-radius: 4px;
 }
 
 .error-list ul {
@@ -233,7 +261,7 @@ code {
   background: none;
   border: none;
   padding: 0;
-  color: var(--accent);
+  color: var(--primary);
   text-decoration: underline;
   font: inherit;
   cursor: pointer;
@@ -248,20 +276,21 @@ code {
 
 /* ---------- Teams ---------- */
 
-/* A card that points at something of yours (your team). */
+/* A box that points at something of yours (your team). */
 .card.highlight {
-  border-left: 4px solid var(--accent);
+  background: #f3f8fd;
+  border-color: #a9c8e6;
 }
 
 .match {
   display: inline-block;
   margin-left: 8px;
-  padding: 2px 8px;
-  border-radius: 10px;
-  background: #eef1fb;
-  color: var(--accent-dark);
+  padding: 2px 6px;
+  border: 1px solid var(--green);
+  border-radius: 3px;
+  color: var(--green);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: bold;
   white-space: nowrap;
 }
 
@@ -272,9 +301,10 @@ code {
 }
 
 .tag {
-  padding: 1px 8px;
-  border-radius: 10px;
-  background: #f0f2f5;
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--light);
   font-size: 12px;
 }
 
@@ -293,7 +323,7 @@ code {
   align-items: center;
   gap: 12px;
   padding: 10px 0;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid #e3e6ea;
 }
 
 .member-list li:last-child,
@@ -327,9 +357,9 @@ code {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #eef1fb;
-  color: var(--accent);
-  font-weight: 700;
+  background: var(--navy);
+  color: #ffffff;
+  font-weight: bold;
 }
 
 /* An input that takes all the free width in a row of controls. */
@@ -339,11 +369,11 @@ code {
 }
 
 .success-text {
-  color: var(--success-text);
+  color: var(--green);
 }
 
 .danger-zone {
-  border-color: #f0c4c4;
+  border-color: #e3b5b4;
 }
 
 .two-columns {
@@ -354,7 +384,7 @@ code {
 
 .table td.number {
   text-align: right;
-  font-weight: 700;
+  font-weight: bold;
 }
 
 /* ---------- Notifications and registration ---------- */
@@ -366,10 +396,10 @@ code {
   margin-left: 4px;
   padding: 0 5px;
   border-radius: 9px;
-  background: var(--error-text);
+  background: var(--red);
   color: #ffffff;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: bold;
   text-align: center;
 }
 
@@ -381,19 +411,20 @@ code {
 
 .notification-list li {
   padding: 10px 12px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid #e3e6ea;
 }
 
 .notification-list li.unread {
-  background: #eef1fb;
-  border-left: 3px solid var(--accent);
+  background: #f3f8fd;
+  font-weight: bold;
 }
 
 .snapshot {
   margin-top: 12px;
   padding: 10px 12px;
-  background: #f7f8fa;
-  border-radius: 6px;
+  background: var(--light);
+  border: 1px solid #e0e3e7;
+  border-radius: 4px;
 }
 
 .decision-reason {
@@ -402,8 +433,8 @@ code {
 
 /* Narrow centred column for login and signup */
 .narrow {
-  max-width: 460px;
-  margin: 0 auto;
+  max-width: 440px;
+  margin: 20px auto 0;
 }
 
 /* ---------- Profile ---------- */
@@ -429,73 +460,78 @@ code {
   height: 96px;
   border-radius: 50%;
   object-fit: cover;
-  border: 1px solid var(--border);
+  border: 2px solid var(--border);
 }
 
 .avatar-empty {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #eef1fb;
-  color: var(--accent);
+  background: var(--navy);
+  color: #ffffff;
   font-size: 40px;
-  font-weight: 700;
+  font-weight: bold;
 }
 
 .user-code {
   font-family: Consolas, "Courier New", monospace;
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  background: #eef1fb;
-  color: var(--accent);
+  font-size: 17px;
+  font-weight: bold;
+  background: var(--light);
+  border: 1px dashed var(--grey);
+  color: var(--navy);
   padding: 2px 8px;
-  border-radius: 4px;
+  border-radius: 3px;
 }
 
 /* ---------- Message bar (success / error) ---------- */
 
 .message-bar {
   padding: 10px 14px;
-  border-radius: 6px;
+  border: 1px solid;
+  border-radius: 4px;
   margin-bottom: 16px;
 }
 
 .message-bar.success {
-  background: var(--success-bg);
-  color: var(--success-text);
+  background: #e9f5ee;
+  border-color: #a6d3b8;
+  color: #1f6b41;
 }
 
 .message-bar.error {
-  background: var(--error-bg);
-  color: var(--error-text);
+  background: #fbeaea;
+  border-color: #e3b5b4;
+  color: #a12622;
 }
 
 .message-bar.info {
-  background: #eef1fb;
-  color: var(--accent-dark);
+  background: #eaf2fa;
+  border-color: #a9c8e6;
+  color: var(--primary-dark);
 }
 
 /* ---------- Buttons ---------- */
 
 .btn {
   display: inline-block;
-  padding: 8px 14px;
-  border: 1px solid var(--accent);
-  border-radius: 6px;
-  background: var(--accent);
+  padding: 8px 16px;
+  border: 1px solid var(--primary);
+  border-radius: 4px;
+  background: var(--primary);
   color: #ffffff;
   font-size: 14px;
   cursor: pointer;
 }
 
 .btn:hover {
-  background: var(--accent-dark);
+  background: var(--primary-dark);
 }
 
 .btn:disabled,
 .btn.disabled {
-  opacity: 0.5;
+  background: #a9b4bf;
+  border-color: #a9b4bf;
   cursor: not-allowed;
 }
 
@@ -506,22 +542,28 @@ code {
 
 .btn-secondary {
   background: #ffffff;
-  color: var(--accent);
+  color: var(--text);
+  border-color: #9aa5b1;
 }
 
 .btn-secondary:hover {
-  background: #eef1fb;
+  background: var(--light);
 }
 
 .btn-danger {
-  background: var(--error-text);
-  border-color: var(--error-text);
+  background: var(--red);
+  border-color: var(--red);
+}
+
+.btn-danger:hover {
+  background: #a82824;
 }
 
 /* The "why is this disabled" text next to a button */
 .hint {
   font-size: 13px;
   color: var(--muted);
+  font-style: italic;
   margin-left: 8px;
 }
 
@@ -534,16 +576,21 @@ code {
 }
 
 .form-row label {
-  font-weight: 600;
+  font-weight: bold;
   margin-bottom: 4px;
 }
 
 input, select, textarea {
-  padding: 8px 10px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
+  padding: 8px;
+  border: 1px solid #aab4be;
+  border-radius: 3px;
   font: inherit;
   background: #ffffff;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid #a9c8e6;
+  border-color: var(--primary);
 }
 
 /* Several short fields side by side; one per row on a phone (see bottom of file). */
@@ -576,12 +623,28 @@ textarea {
 .table td {
   text-align: left;
   padding: 8px;
-  border-bottom: 1px solid var(--border);
+  border: 1px solid #d5dade;
 }
 
 .table th {
+  background: #e4e8ec;
+  color: var(--text);
+  font-weight: bold;
+}
+
+.table tbody tr:nth-child(even) {
+  background: #f8f9fa;
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  text-align: center;
+  padding: 16px;
   color: var(--muted);
-  font-weight: 600;
+  font-size: 13px;
+  border-top: 1px solid var(--border);
+  margin-top: 20px;
 }
 
 /* ---------- Phone width ---------- */
@@ -593,6 +656,7 @@ textarea {
 
   .navbar {
     gap: 10px;
+    padding: 10px 12px;
   }
 
   .form-grid,

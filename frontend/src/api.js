@@ -3,7 +3,9 @@
 // says the request failed it throws an Error carrying the backend's message.
 // It also remembers the session (token + user) in localStorage so a page reload keeps you logged in.
 
-const API_BASE = 'http://localhost:8080/api';
+// On your own computer this is the local backend. When deployed (e.g. on Vercel), set VITE_API_BASE
+// to the online backend's address, like https://your-backend.onrender.com/api
+const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:8080/api';
 const TOKEN_KEY = 'htf_token';
 const USER_KEY = 'htf_user';
 

@@ -1,0 +1,5 @@
+# Keep build output, run-time files and secrets out of the Docker image.
+target/
+logs/
+data/
+local.properties
